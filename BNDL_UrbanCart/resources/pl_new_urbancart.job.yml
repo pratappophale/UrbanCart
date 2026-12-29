@@ -1,0 +1,44 @@
+resources:
+  jobs:
+    pl_new_urbancart:
+      name: pl_new_UrbanCart
+      tasks:
+        - task_key: bronze
+          disabled: false
+          email_notifications: {}
+          notebook_task:
+            notebook_path: ../src/pl_new_urbancart/01_bronze.ipynb
+            source: WORKSPACE
+          run_if: ALL_SUCCESS
+          timeout_seconds: 0
+          webhook_notifications: {}
+        - task_key: silver
+          depends_on:
+            - task_key: bronze
+          disabled: false
+          email_notifications: {}
+          notebook_task:
+            notebook_path: ../src/pl_new_urbancart/02_silver.py
+            source: WORKSPACE
+          run_if: ALL_SUCCESS
+          timeout_seconds: 0
+          webhook_notifications: {}
+        - task_key: gold
+          depends_on:
+            - task_key: silver
+          disabled: false
+          email_notifications: {}
+          notebook_task:
+            notebook_path: ../src/pl_new_urbancart/03_gold.py
+            source: WORKSPACE
+          run_if: ALL_SUCCESS
+          timeout_seconds: 0
+      email_notifications:
+        no_alert_for_skipped_runs: false
+      max_concurrent_runs: 1
+      parent_path: /Workspace/Users/pratappophale84@gmail.com
+      performance_target: PERFORMANCE_OPTIMIZED
+      queue:
+        enabled: true
+      timeout_seconds: 0
+      webhook_notifications: {}
